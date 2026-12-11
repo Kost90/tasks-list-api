@@ -44,21 +44,22 @@ npm run dev
 
 ## Scripts
 
-| Script                    | Description                                                 |
-| ------------------------- | ----------------------------------------------------------- |
-| `npm run dev`             | Start the server in watch mode with `tsx`, loading `.env`   |
-| `npm run build`           | Generate the Prisma client and compile TS to `dist/`        |
-| `npm start`               | Run the compiled server from `dist/` (production)           |
-| `npm run typecheck`       | Type-check the project without emitting files               |
-| `npm run lint`            | Lint with Biome                                             |
-| `npm run format`          | Format files with Biome                                     |
-| `npm run check`           | Lint, format and organize imports with Biome (writes fixes) |
-| `npm run prisma:generate` | Generate the Prisma client into `src/generated/prisma`      |
-| `npm run db:migrate`      | Create and apply a migration in development                 |
-| `npm run db:deploy`       | Apply pending migrations (production / CI)                  |
-| `npm run db:studio`       | Open Prisma Studio                                          |
-| `npm run docker:up`       | Start the PostgreSQL container                              |
-| `npm run docker:down`     | Stop the PostgreSQL container                               |
+| Script                    | Description                                                    |
+| ------------------------- | -------------------------------------------------------------- |
+| `npm run dev`             | Start the server in watch mode with `tsx`, loading `.env`      |
+| `npm run build`           | Generate the Prisma client and compile TS to `dist/`           |
+| `npm start`               | Run the compiled server from `dist/` (production)              |
+| `npm run typecheck`       | Type-check the project without emitting files                  |
+| `npm run lint`            | Lint with Biome                                                |
+| `npm run format`          | Format files with Biome                                        |
+| `npm run check`           | Check lint, formatting and import order with Biome (read-only) |
+| `npm run lint:fix`        | Lint, format and organize imports with Biome (writes fixes)    |
+| `npm run prisma:generate` | Generate the Prisma client into `src/generated/prisma`         |
+| `npm run db:migrate`      | Create and apply a migration in development                    |
+| `npm run db:deploy`       | Apply pending migrations (production / CI)                     |
+| `npm run db:studio`       | Open Prisma Studio                                             |
+| `npm run docker:up`       | Start the PostgreSQL container                                 |
+| `npm run docker:down`     | Stop the PostgreSQL container                                  |
 
 > In production, environment variables are expected to be provided by the host (`npm start` does not read `.env`).
 
