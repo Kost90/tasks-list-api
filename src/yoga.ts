@@ -1,4 +1,4 @@
-import { createYoga } from "graphql-yoga";
+import { createYoga, maskError } from "graphql-yoga";
 import { config } from "./config.js";
 import type { Context } from "./context.js";
 import { prisma } from "./db.js";
@@ -12,7 +12,11 @@ export const yoga = createYoga<Record<string, unknown>, Context>({
   graphqlEndpoint: "/graphql",
   graphiql: !isProduction,
   landingPage: false,
-  // Unexpected errors (including Prisma errors) are replaced with "Unexpected error.";
-  // errors thrown as GraphQLError (e.g. AppError) are passed through to the client.
-  maskedErrors: true,
+  maskedErrors: {
+    maskError(error, message, isDev) {
+      const masked = maskError(error, message, isDev);
+      if (masked !== error) console.error("Unexpected error", error);
+      return masked;
+    },
+  },
 });
