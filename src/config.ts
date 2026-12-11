@@ -17,6 +17,7 @@ function parsePort(raw: string | undefined): number {
 }
 
 export const config = Object.freeze({
+  nodeEnv: requireEnv("NODE_ENV"),
   databaseUrl: requireEnv("DATABASE_URL"),
   port: parsePort(process.env.PORT),
 });
