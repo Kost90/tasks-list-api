@@ -50,7 +50,6 @@ npm run dev
 | `npm run build`           | Generate the Prisma client and compile TS to `dist/`           |
 | `npm start`               | Run the compiled server from `dist/` (production)              |
 | `npm run typecheck`       | Type-check the project without emitting files                  |
-| `npm run lint`            | Lint with Biome                                                |
 | `npm run format`          | Format files with Biome                                        |
 | `npm run check`           | Check lint, formatting and import order with Biome (read-only) |
 | `npm run lint:fix`        | Lint, format and organize imports with Biome (writes fixes)    |
