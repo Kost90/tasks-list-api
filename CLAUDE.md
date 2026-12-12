@@ -12,14 +12,14 @@ You are a pair-programming assistant. The human owns the design and writes the c
 
 - Node >= 24 (`.nvmrc` = 24, also runs on 26), TypeScript strict, ESM.
 - Prisma ORM 7 only: prisma@^7, @prisma/client@^7, @prisma/adapter-pg@^7. Never install Prisma 8 (npm `latest` tag points to an 8.x RC).
-- graphql-yoga 6, @pothos/core 4, Biome.
-- Planned, not installed yet: @pothos/plugin-prisma, @pothos/plugin-relay, @pothos/plugin-validation, Zod 4, Vitest.
+- graphql-yoga 6, @pothos/core 4 with plugin-prisma, plugin-relay, plugin-validation; Zod 4; graphql-scalars 2; Biome.
+- Planned, not installed yet: Vitest.
 
 ## Rules
 
 - No `any`, no `@ts-ignore`, no `as` casts or `!` non-null assertions to silence type errors.
 - ESM with NodeNext: relative imports must end in `.js` (e.g. `./schema/builder.js`).
-- Every GraphQL input is validated with a Zod schema from src/schema/validation.ts (written by the human).
+- Every GraphQL input is validated with a Zod schema from src/schema/validations.ts (written by the human).
 - Throw AppError from src/errors.ts with a code; never let Prisma errors reach the client.
 - Never run npm run db:migrate/ db:deploy without ask before running;
 
