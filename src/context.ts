@@ -1,2 +1,3 @@
 import type { PrismaClient } from "./generated/prisma/client.js";
-export type Context = { prisma: PrismaClient };
+import type { Services } from "./services/index.js";
+export type Context = { prisma: PrismaClient; services: Services };

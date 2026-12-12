@@ -72,14 +72,14 @@ export function isPrismaError(
  */
 export function mapPrismaError(
   err: unknown,
-  ctx: { entity: Prisma.ModelName; id: string },
+  ctx: { entity: Prisma.ModelName; id?: string },
 ): unknown {
   if (err instanceof AppError) return err;
   if (!(err instanceof Prisma.PrismaClientKnownRequestError)) return err;
 
   switch (err.code) {
     case "P2025":
-      return new NotFoundError(ctx.entity, ctx.id, { cause: err });
+      return new NotFoundError(ctx.entity, ctx.id ?? "unknown", { cause: err });
     case "P2002":
       return new ConflictError(`${ctx.entity} violates a unique constraint`, {
         cause: err,
